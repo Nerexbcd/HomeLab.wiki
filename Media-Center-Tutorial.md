@@ -1,3 +1,5 @@
+# **NOT FINISHED** 
+
 # Tutorial
 
 Recomend creating a non sudo user to use it's folder as the main working folder
@@ -100,7 +102,7 @@ mkdir apps/jellyseerr
 
 ## Install Docker and Portainer
 
-### Install Docker
+### Install [Docker](https://www.docker.com/)
 Tutorial:  
 https://docs.docker.com/engine/install/
 
