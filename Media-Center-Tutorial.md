@@ -1,4 +1,4 @@
-# **NOT FINISHED** 
+# **FINISHED BUT IN DEVELOPMENT** 
 
 # Tutorial
 
@@ -123,24 +123,25 @@ docker run -d \
   portainer/portainer-ce:latest
 ```
 
-#### Install containers
+### Install containers
 
-### Get some variables ready
+> Get some variables ready
 
 For the creation of the containers we will need some variables:
  - Timezone: (find ur Timezone in the "TZ database name" row in https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)
- - PUID: (find ur by running $ id -u <username>)(The <username> should be the user that we created)
- - PGID: (find ur by running $ id -g <username>)(The <username> should be the user that we created)
+ - PUID: (find ur by running $ id -u `<username>`)(The `<username>` should be the user that we created)
+ - PGID: (find ur by running $ id -g `<username>`)(The `<username>` should be the user that we created)
 
-If using Plex, when U get to the Plex container creation get the <PlexClaim> (find ur by going to https://plex.tv/claim) (Keep in mind that the claim tokens expire within 4 minutes.)
-If using jellyfin, get the <ServerIP> (find ur by running $ ip address)
+If using Plex, when U get to the Plex container creation get the `<PlexClaim>` (find ur by going to https://plex.tv/claim) 
+> (Keep in mind that the claim tokens expire within 4 minutes.)
+If using jellyfin, get the `<ServerIP>` (find ur by running $ ip address)
 
 ### Create the media management containers
 
-!!!! DON'T FORGET TO CHANGE THE VALUES WITH <> TO THE RESPECTIVE VALUE !!!!
+> !!!! DON'T FORGET TO CHANGE THE VALUES WITH `<Value>` TO THE RESPECTIVE VALUE !!!!
 
 ## Create the sonarr container
-
+```bash
 docker run -d \
   --name=sonarr \
   -e PUID=<PUID> \
@@ -152,9 +153,9 @@ docker run -d \
   -v /home/<username>/Media/downloads:/downloads \
   --restart unless-stopped \
   lscr.io/linuxserver/sonarr:latest
-
+```
 ## Create the radarr container
-
+```bash
 docker run -d \
   --name=radarr \
   -e PUID=<PUID> \
@@ -166,9 +167,9 @@ docker run -d \
   -v /home/<username>/Media/downloads:/downloads \
   --restart unless-stopped \
   lscr.io/linuxserver/radarr:latest
-
+```
 ## Create the jackett container
-
+```bash
 docker run -d \
   --name=jackett \
   -e PUID=<PUID> \
@@ -179,9 +180,9 @@ docker run -d \
   -v /home/<username>/apps/jackett:/config \
   --restart unless-stopped \
   lscr.io/linuxserver/jackett:latest
-
+```
 ## Create the Transmission container
-
+```bash
 docker run -d \
   --name=transmission \
   -e PUID=<PUID> \
@@ -194,13 +195,14 @@ docker run -d \
   -v /home/<username>/Media/downloads:/downloads \
   --restart unless-stopped \
   lscr.io/linuxserver/transmission:latest
-
+```
 ## Create the media Player container
 
 Chose one of this to:
  - Plex
    
    Create the Plex container
+```bash
    docker run -d \
      --name=plex \
      --net=host \
@@ -214,8 +216,10 @@ Chose one of this to:
      -v /home/<username>/Media/movies:/movies \
      --restart unless-stopped \
      lscr.io/linuxserver/plex:latest
+```
 
    Create the overseerr container
+```bash
    docker run -d \
      --name=overseerr \
      -e PUID=<PUID> \
@@ -225,11 +229,12 @@ Chose one of this to:
      -v /home/<username>/apps/overseerr:/config \
      --restart unless-stopped \
      lscr.io/linuxserver/overseerr:latest
-
+```
 
  - jellyfin
 
    Create the jellyfin container
+```bash
    docker run -d \
      --name=jellyfin \
      -e PUID=<PUID> \
@@ -245,8 +250,10 @@ Chose one of this to:
      -v /home/<username>/Media/movies:/data/movies \
      --restart unless-stopped \
      lscr.io/linuxserver/jellyfin:latest
+```
 
    Create the jellyseerr container
+```bash
     docker run -d \
      --name jellyseerr \
      -e LOG_LEVEL=debug \
@@ -255,5 +262,5 @@ Chose one of this to:
      -v /home/<username>/apps/jellyseerr:/app/config \
      --restart unless-stopped \
      fallenbagel/jellyseerr:latest
-
-For the container creation it is all done :)
+```
+### For the container creation it is all done :)
