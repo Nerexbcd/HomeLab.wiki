@@ -1,1 +1,1 @@
-Welcome to the HomeLab wiki!
+# MOVED TO [nerexbcd.xyz](https://nerexbcd.xyz/writes/)
